@@ -136,6 +136,20 @@ a{color:var(--luar)}
   .flip .verso>.k,.flip .verso>.v2,.flip .verso>.cab{display:none!important}
   footer{color:#444!important}
 }
+
+.sw{margin:var(--sp3) 0 var(--sp4);padding:var(--sp4);border:1px solid color-mix(in srgb,var(--ouro,#e4bb72) 40%,transparent);border-radius:16px;
+ background:radial-gradient(120% 90% at 0% 0%,#1c2556aa,transparent 60%),radial-gradient(100% 80% at 100% 100%,#2b1a3d99,transparent 60%),#0d101a}
+.sw-sel{font:500 11px var(--mono,monospace);letter-spacing:.18em;color:#e4bb72}
+.sw h3{margin:6px 0 4px;font:400 28px/1.1 "Fraunces",serif;color:#f0ece4}
+.sw-ancora{margin:0 0 var(--sp3);color:#b9b4c6;font-size:14px;line-height:1.5}
+.sw-ancora b{color:#e4bb72;font-weight:600}
+.sw-item{margin:10px 0;padding:12px 14px;border-radius:12px;border:1px solid #ffffff1a;background:#ffffff08;border-left:3px solid #8fa6ff}
+.sw-item.sw-atrito{border-left-color:#e08a6e}.sw-item.sw-fluido{border-left-color:#7fd1a8}.sw-item.sw-intenso{border-left-color:#e4bb72}
+.sw-top{display:flex;justify-content:space-between;gap:8px;font:500 11px var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:#9a96ab}
+.sw-tit{margin:4px 0 2px;color:#f0ece4;font-size:15px}
+.sw-item p{margin:2px 0 0;color:#d6d1de;font-size:14.5px;line-height:1.5}
+.sw-dica{margin-top:var(--sp3);padding-top:var(--sp3);border-top:1px dashed #ffffff26;color:#d6d1de;font-size:14.5px;line-height:1.5}
+.sw-dica b{color:#e4bb72}
 </style>
 </head>
 <body>
@@ -1871,6 +1885,67 @@ function horoEv(dt,tag,titulo,resumo,expl,passou){
     `<div class="evc"><span>${titulo}</span><p class="resumo">${resumo}</p><p class="expl">${expl}</p></div></div>`;
 }
 
+
+/* ====================== "Sua semana": leitura com a voz do Decano ======================
+   Usa os mesmos contatos exatos da aba Semana, mas escolhe três e escreve em tom de
+   dica com alfinetada. Decanato = cada signo dividido em três de 10°, cada um com regente. */
+const DEC_REG=[["Marte","Sol","Vênus"],["Mercúrio","Lua","Saturno"],["Júpiter","Marte","Sol"],
+ ["Vênus","Mercúrio","Lua"],["Saturno","Júpiter","Marte"],["Sol","Vênus","Mercúrio"],
+ ["Lua","Saturno","Júpiter"],["Marte","Sol","Vênus"],["Mercúrio","Lua","Saturno"],
+ ["Júpiter","Marte","Sol"],["Vênus","Mercúrio","Lua"],["Saturno","Júpiter","Marte"]];
+function decanoDe(lon){
+  const l=norm360(lon), i=Math.floor(l/30), n=Math.floor((l%30)/10);
+  return {signo:SIGNOS[i],n:n+1,reg:DEC_REG[i][n]};
+}
+const SW_FRASE={
+ fluido:[(a,b)=>`${a} e ${b} estão se dando bem. É raro, então aproveite antes que alguém estrague.`,
+         (a,b)=>`${a} anda a favor de ${b}. Se for pedir algo, peça agora.`],
+ atrito:[(a,b)=>`${a} bate de frente com ${b}. Vai dar vontade de resolver na marra.`,
+         (a,b)=>`${a} e ${b} não se bicam esta semana. Quem insistir em ter razão paga o preço.`],
+ intenso:[(a,b)=>`${a} cola em ${b} e não larga. O assunto vira o centro de tudo, merecendo ou não.`,
+          (a,b)=>`${a} acende ${b}. Tudo fica com volume alto, inclusive o que devia ficar quieto.`]};
+const SW_FERRAO={
+ fluido:["Não precisa desconfiar de tudo só porque está fácil.","Facilidade não é pedido de desculpas do universo, é só uma semana boa."],
+ atrito:["Respire antes de mandar a mensagem. O céu avisou.","Culpar os astros vale, mas o estrago continua sendo seu."],
+ intenso:["Se estiver exagerando, alguém vai te avisar. Escute, mesmo que doa.","Intensidade não é sinônimo de razão, só de volume."]};
+const SW_DIA_EL={Fogo:"Semana de impulso: faça o que pede coragem e deixe a resposta atravessada para segunda.",
+ Terra:"Semana de resolver o que é concreto: conta, agenda, lista. Romantizar fica para depois.",
+ Ar:"Semana de conversa: combine, escreva, negocie. Só não prometa demais porque o papo estava bom.",
+ "Água":"Semana sensível: confie na intuição, mas confira os fatos antes de decidir por impulso."};
+const SW_PL={"Sol":"A sua vontade","Lua":"O seu humor","Mercúrio":"A sua cabeça","Vênus":"O seu coração e o bolso","Marte":"A sua energia",
+ "Júpiter":"A sua sorte","Saturno":"A cobrança","Urano":"O imprevisto","Netuno":"A névoa","Plutão":"A transformação"};
+const SW_ALVO={"Sol":"a sua identidade","Lua":"as suas emoções","Mercúrio":"o seu jeito de pensar e falar","Vênus":"o seu jeito de amar e gastar",
+ "Marte":"a sua ação","Júpiter":"a sua fé e as suas apostas","Saturno":"as suas obrigações","Urano":"a sua vontade de liberdade",
+ "Netuno":"a sua imaginação","Plutão":"as suas viradas profundas","Ascendente":"a imagem que você passa","Meio do Céu":"a sua carreira"};
+function semanaDecano(esc0,prio,posD,mapa,mid,d0){
+  const vis0=new Set(), escolhidos=esc0.filter(e=>{
+    const k=[e.planeta,e.alvo].sort().join("|")+e.aspecto+Math.round(e.d*2);
+    if(vis0.has(k))return false; vis0.add(k); return true;});
+  const sol=mapa.corpos.find(c=>c.nome==="Sol"), dn=decanoDe(sol.lon);
+  const fra=(e,tipo,k)=>{
+    const a=SW_PL[e.planeta]||cap(tema(e.planeta)), b=SW_ALVO[e.alvo]||alvoCurto(e.alvo);
+    return SW_FRASE[tipo][k%2](a,b)+" "+SW_FERRAO[tipo][k%2];
+  };
+  const vistos=new Set(), pega=f=>{
+    const l=escolhidos.filter(f).sort((x,y)=>prio(y)-prio(x)).find(e=>!vistos.has(e));
+    if(l)vistos.add(l); return l;};
+  const dest=pega(()=>true), cuid=pega(e=>e.tom==="atrito"), apro=pega(e=>e.tom==="fluido");
+  const bloco=(rot,e,k)=>{ if(!e)return "";
+    return `<div class="sw-item sw-${e.tom}"><div class="sw-top"><span class="sw-rot">${rot}</span>`+
+      `<span class="sw-dt">${dataSem(e.d)}</span></div>`+
+      `<div class="sw-tit">${GLIFO_PL[e.planeta]}︎ ${e.planeta} ${e.aspecto.toLowerCase()} <b>${esc(e.alvo)}</b> natal</div>`+
+      `<p>${fra(e,e.tom,k)}</p></div>`;};
+  const pm=posD(mid), sS=signoDe(pm["Sol"]), el=ELEM_DE[sS.signo];
+  let h=`<div class="sw"><div class="sw-cab"><span class="sw-sel">✦ SUA SEMANA</span>`+
+    `<h3>Sem passar pano</h3></div>`+
+    `<p class="sw-ancora">Seu Sol: <b>${dn.signo}</b>, ${dn.n}º decanato, regido por <b>${dn.reg}</b>. `+
+    `Esta semana o céu bate à sua porta ${escolhidos.length===1?"1 vez":escolhidos.length+" vezes"} de forma exata.</p>`;
+  if(!escolhidos.length)h+=`<p>Semana sem contato forte com o seu mapa. Nada de grandioso: aproveite para fazer coisa sem pretensão cósmica.</p>`;
+  h+=bloco("Destaque",dest,0)+bloco("Cuidado",cuid,1)+bloco("Aproveite",apro,1);
+  h+=`<div class="sw-dica"><b>Dica da semana.</b> ${SW_DIA_EL[el]}</div></div>`;
+  return h;
+}
+
 function horoPainel(mapa){
   if(!HORO.ref){const n=new Date();HORO.ref=new Date(n.getFullYear(),n.getMonth(),n.getDate(),12);}
   return `<div class="hseg" role="group" aria-label="Período">`+
@@ -1973,6 +2048,7 @@ function horoConteudo(mapa){
     }
     evs.sort((a,b)=>a.d-b.d);
 
+    if(per==="semana")h+=semanaDecano(escolhidos,prio,posD,mapa,mid,d0);
     if(per==="semana"){
       h+=`<h3>A Lua dia a dia</h3><div class="luas">`;
       for(let i=0;i<7;i++){
