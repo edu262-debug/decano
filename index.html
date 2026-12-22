@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Decano · © 2026 Eduardo Alves Souza · Todos os direitos reservados · edu262@gmail.com -->
+<!-- Decano · © 2026 Eduardo Alves Souza · Todos os direitos reservados -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -180,15 +180,39 @@ footer a{color:var(--ouro)}
 <span class="tag mono"><i></i>mapa astral · numerologia</span>
 <h1>O que as estrelas acham de você, <em>sem passar pano</em></h1>
 <p class="l">Cálculo astronômico de verdade, com a data, a hora e a cidade em que você nasceu. O relatório diz o que os astros pensam. Spoiler: nem sempre é elogio.</p>
-<a class="btn" href="mapa/">Fazer meu mapa de graça</a>
-<p class="nota">Leva 1 minuto. Nada é enviado: a conta roda no seu navegador.</p>
+<a class="btn" href="#signos">Ver meu horóscopo grátis</a>
+<p class="nota">Escolha o signo e pronto: sem cadastro e sem preencher dados. Quer o mapa feito para você? <a href="mapa/">Faça o seu mapa</a>.</p>
 <div class="chips mono"><span>Sol · Lua · Ascendente</span><span>Casas e aspectos</span><span>Numerologia</span></div>
 </header>
 
+<style>.sgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(min-width:640px){.sgs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.sgs a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 4px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#171d33cc,#0b0e19cc);color:var(--ink);text-decoration:none;font:500 13px var(--sans);transition:.25s}
+.sgs a b{font:400 30px/1 var(--display);color:var(--ouro)}.sgs a:hover{border-color:#e4bb72aa;transform:translateY(-3px)}
+.mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(max-width:640px){.mats{grid-template-columns:1fr}}
+.mats a{display:block;text-decoration:none;color:inherit}.mats .card h3{font:400 24px var(--display)}
+.plans.tres{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:860px){.plans.tres{grid-template-columns:1fr}}
+.aviso{max-width:520px;margin:26px auto 0;text-align:center}</style>
+<section id="signos" class="reveal">
+<p class="eyebrow mono">// grátis</p>
+<h2>Horóscopo do dia, da semana e do mês</h2>
+<p class="lead">Escolha o seu signo. Sem cadastro, sem preencher dados.</p>
+<div class="sgs"><a href="horoscopo/#aries"><b>♈︎</b>Áries</a><a href="horoscopo/#touro"><b>♉︎</b>Touro</a><a href="horoscopo/#gemeos"><b>♊︎</b>Gêmeos</a><a href="horoscopo/#cancer"><b>♋︎</b>Câncer</a><a href="horoscopo/#leao"><b>♌︎</b>Leão</a><a href="horoscopo/#virgem"><b>♍︎</b>Virgem</a><a href="horoscopo/#libra"><b>♎︎</b>Libra</a><a href="horoscopo/#escorpiao"><b>♏︎</b>Escorpião</a><a href="horoscopo/#sagitario"><b>♐︎</b>Sagitário</a><a href="horoscopo/#capricornio"><b>♑︎</b>Capricórnio</a><a href="horoscopo/#aquario"><b>♒︎</b>Aquário</a><a href="horoscopo/#peixes"><b>♓︎</b>Peixes</a></div>
+</section>
+
 <section class="reveal">
-<p class="eyebrow mono">// o que você recebe</p>
-<h2>Tudo o que sai do seu mapa</h2>
-<p class="lead">Do céu do dia em que você nasceu até o que vem por aí.</p>
+<p class="eyebrow mono">// matérias</p>
+<h2>Para ler agora</h2>
+<p class="lead">Conteúdo grátis para entender o ano que vem.</p>
+<div class="mats">
+<a href="previsoes-2027/"><div class="card"><div class="ic">✦</div><h3>Previsões 2027 para cada signo</h3><p>Júpiter em Virgem, Saturno em Áries, os eclipses e o que isso muda na vida de cada um.</p></div></a>
+<a href="cores-2027/"><div class="card"><div class="ic">◐</div><h3>As cores de 2027</h3><p>Aqua Splash, a cor do ano da Pantone, e uma cor para cada signo.</p></div></a>
+</div>
+</section>
+
+<section class="reveal">
+<p class="eyebrow mono">// mapa completo</p>
+<h2>Agora, o seu mapa de verdade</h2>
+<p class="lead">O horóscopo vale para todo mundo do mesmo signo. O mapa completo é calculado para você, com data, hora e local de nascimento.</p>
 <div class="grid">
 <div class="card"><div class="ic">☉</div><h3>Mapa astral completo</h3><p>Sol, Lua, ascendente, planetas, casas e aspectos, com a posição calculada para o seu minuto e a sua cidade.</p></div>
 <div class="card"><div class="ic">∞</div><h3>Numerologia</h3><p>Caminho de vida, número do nome e da data de nascimento, usando o seu nome de registro.</p></div>
@@ -224,14 +248,20 @@ footer a{color:var(--ouro)}
 
 <section id="planos" class="reveal">
 <p class="eyebrow mono">// planos</p>
-<h2>Comece de graça</h2>
-<p class="lead">O mapa básico é seu. O relatório completo vem em seguida.</p>
-<div class="plans">
-<div class="plan"><p class="pr" style="margin-top:0">Grátis</p><h3>Mapa básico</h3>
-<ul style="margin-top:14px"><li>Mapa astral e numerologia</li><li>Sol, Lua e ascendente</li><li>Sem cadastro</li></ul>
-<a class="btn sol" href="mapa/">Fazer meu mapa</a></div>
-<div class="plan d"><p class="pr" id="preco" style="margin-top:0">Em breve</p><h3>Relatório completo</h3>
-<ul style="margin-top:14px"><li>Leitura completa e detalhada</li><li>Previsões do ano</li><li>Tudo num só lugar</li></ul>
+<h2>Do grátis ao completo</h2>
+<p class="lead">O básico fica aberto para todo mundo. A leitura feita para você terá duas formas.</p>
+<div class="plans tres">
+<div class="plan"><p class="pr" style="margin-top:0">Grátis</p><h3>Horóscopo e matérias</h3>
+<ul style="margin-top:14px"><li>Horóscopo do dia, da semana e do mês pelo seu signo</li><li>Previsões e cores de 2027</li><li>Sem cadastro</li></ul>
+<a class="btn sol" href="#signos">Ver meu horóscopo</a></div>
+<div class="plan d"><p class="pr" style="margin-top:0">Pagamento único · em breve</p><h3>Mapa completo</h3>
+<ul style="margin-top:14px"><li>Mapa astral e numerologia completos</li><li>Previsões de 2027 para o seu mapa</li><li>Leitura detalhada, para guardar</li></ul>
+<a class="btn o" href="mapa/">Experimentar o mapa</a></div>
+<div class="plan"><p class="pr" style="margin-top:0">Assinatura · em breve</p><h3>Leituras personalizadas</h3>
+<ul style="margin-top:14px"><li>Leitura diária, semanal e mensal no seu mapa</li><li>Compatibilidade com quem você ama</li><li>Cancele quando quiser</li></ul>
+<span class="nota" style="display:block">Ainda não lançada.</span></div>
+</div>
+<div class="aviso"><p class="pr mono" id="preco" style="color:var(--ouro);margin:0 0 10px">Quer ser avisado do lançamento?</p>
 <div id="lista" class="lista" hidden>
 <form id="formLista" method="POST" novalidate>
 <div class="row"><input type="email" name="EMAIL" id="emailLista" placeholder="seu melhor e-mail" autocomplete="email" required aria-label="Seu e-mail">
@@ -241,9 +271,8 @@ footer a{color:var(--ouro)}
 <label><input type="checkbox" id="aceite" required><span>Concordo em receber e-mails do Decano. Uso o seu e-mail só para isso e você sai quando quiser, por um link em cada mensagem.</span></label>
 <p class="nota" id="erroLista" role="alert" style="color:var(--brasa)" hidden></p>
 </form></div>
-<a class="btn o" id="comprar" href="mailto:edu262@gmail.com?subject=Quero%20ser%20avisado%20do%20Relat%C3%B3rio%20Completo%20do%20Decano">Quero ser avisado</a>
-<p class="nota" id="notaCompra">Escreva para edu262@gmail.com e você é avisado no lançamento.</p></div>
-</div>
+<a class="btn o" id="comprar" href="https://www.instagram.com/meusignomeodeia/" rel="noopener">Avisar pelo Instagram</a>
+<p class="nota" id="notaCompra" style="margin-top:10px">Siga o @meusignomeodeia no Instagram e você é avisado no lançamento.</p></div>
 </section>
 
 <section class="reveal">
@@ -263,7 +292,7 @@ footer a{color:var(--ouro)}
 <details><summary>Por que "Decano"?</summary><p>Porque cada signo se divide em três decanos de 10°, 36 no total. A palavra vem do latim e quer dizer "chefe de dez". É a escala fina do céu, a que separa um Áries de outro.</p></details>
 <details><summary>Isso é ciência?</summary><p>O cálculo das posições dos planetas é astronomia de verdade. Já a ligação entre essas posições e a sua vida é simbólica: astrologia e numerologia não têm comprovação empírica. O Decano é para diversão e reflexão, não para decisões de saúde, dinheiro ou justiça.</p></details>
 <details><summary>Preciso saber a hora em que nasci?</summary><p>Ajuda bastante: a hora define o ascendente e as casas. Sem ela, o mapa ainda funciona, mas essas partes ficam menos precisas. A certidão de nascimento costuma trazer a hora.</p></details>
-<details><summary>Quanto custa?</summary><p>O mapa básico é grátis. O relatório completo ainda não foi lançado; escreva para edu262@gmail.com e você é avisado no lançamento.</p></details>
+<details><summary>Quanto custa?</summary><p>O horóscopo por signo e as matérias são grátis. O mapa completo e as leituras personalizadas serão pagos, em pagamento único ou assinatura, e ainda não foram lançados.</p></details>
 </section>
 
 <footer>
