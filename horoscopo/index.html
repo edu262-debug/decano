@@ -2847,7 +2847,7 @@ function escolhe(i,empurra){
   if(!HORO.ref){const n=new Date();HORO.ref=new Date(n.getFullYear(),n.getMonth(),n.getDate(),12);}
   const slot=document.getElementById("slot");
   slot.innerHTML='<h2 style="font:400 28px/1.2 var(--display);color:#e4bb72;margin:0 0 14px">'+SG[i][1]+'\ufe0e '+SG[i][0]+'</h2>'+horoPainel(m)+
-   '<div class="qro"><h3>Quer a leitura feita para você?</h3><p>Este horóscopo vale para todo mundo do mesmo signo. Com data, hora e local de nascimento, o mapa completo mostra o que o céu faz com o seu mapa de verdade.</p><a href="../mapa/">Fazer meu mapa completo</a></div>';
+   '<div class="qro"><h3>Quer a leitura feita para você?</h3><p>Este horóscopo vale para todo mundo do mesmo signo. Com data, hora e local de nascimento, o mapa completo mostra o que o céu faz com o seu mapa de verdade.</p><a href="../mapa/">Fazer meu mapa</a> <a href="../#planos">Entrar na lista da assinatura</a><p class="nota" style="margin-top:12px">A assinatura vai trazer a leitura diária, semanal e mensal no seu mapa e avisos de eclipse e retrogradação nas suas casas. Ainda não foi lançada.</p></div>';
   compacta(document.getElementById("horoCont"));
   document.querySelectorAll("#signos button").forEach((b,k)=>b.classList.toggle("on",k===i));
   if(empurra){try{history.replaceState(null,"","#"+SLUG(SG[i][0]));}catch(e){}}
