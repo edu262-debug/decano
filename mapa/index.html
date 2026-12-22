@@ -546,12 +546,12 @@ h3::before{content:"✦";color:var(--ouro);font-size:10px;margin-right:var(--sp2
   <label class="guia"><input type="checkbox" id="tgExpl"> Virar todas as cartas</label>
   <div class="tabs" id="tabs" role="tablist"></div>
   <div id="paineis"></div>
-  <aside class="ctamapa"><b>Quer ir além?</b> Estamos preparando o <b>mapa completo</b> em versão detalhada para guardar, com as previsões de 2027 no seu mapa, e uma <b>assinatura</b> com leituras diárias, semanais e mensais feitas para você, por e-mail. Ainda não foram lançados. <a href="../#planos">Entrar na lista</a></aside>
+  <aside class="ctamapa"><b>Quer ir além?</b> Estamos preparando o <b>mapa completo</b> (posições, casas, aspectos, previsões de 2027 e compatibilidade), a <b>numerologia completa</b> e uma <b>assinatura</b> com leituras diárias, semanais e mensais feitas para você, por e-mail. Ainda não foram lançados. <a href="../#planos">Entrar na lista</a></aside>
 </div>
 
 </div>
 
-<style>.ctamapa{margin:var(--sp8,32px) 0 0;padding:18px 20px;border:1px solid #e4bb7244;border-radius:16px;background:#e4bb720d;font:400 15px/1.55 var(--sans);color:var(--ink-muted)}.ctamapa b{color:var(--ink)}.ctamapa a{display:inline-block;margin-top:10px;padding:10px 20px;border-radius:99px;border:1.5px solid #e4bb72aa;color:var(--ouro);text-decoration:none;font-weight:600}</style>
+<style>.trava{margin:20px 0;padding:22px 20px;border:1px solid #e4bb7244;border-radius:16px;background:#e4bb720d;color:var(--ink-muted)}.trava b{display:block;font:500 20px/1.25 var(--display,Georgia,serif);color:var(--ink);margin-bottom:6px}.trava p{margin:0 0 14px}.trava a{display:inline-block;padding:10px 20px;border-radius:99px;border:1.5px solid #e4bb72aa;color:var(--ouro);text-decoration:none;font-weight:600}.trava span{display:block;margin-top:12px;font-size:13px;opacity:.8}.lk{font:600 9px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ouro);border:1px solid #e4bb7266;border-radius:99px;padding:2px 5px;margin-left:4px;font-style:normal;vertical-align:middle}.ctamapa{margin:var(--sp8,32px) 0 0;padding:18px 20px;border:1px solid #e4bb7244;border-radius:16px;background:#e4bb720d;font:400 15px/1.55 var(--sans);color:var(--ink-muted)}.ctamapa b{color:var(--ink)}.ctamapa a{display:inline-block;margin-top:10px;padding:10px 20px;border-radius:99px;border:1.5px solid #e4bb72aa;color:var(--ouro);text-decoration:none;font-weight:600}</style>
 <style>
 footer{font:400 12px/16px var(--sans);color:var(--ink-faint);margin-top:var(--sp12);
   border-top:1px solid var(--hairline);padding-top:var(--sp6)}
@@ -2222,13 +2222,14 @@ function render(mapa,ano,tr,num,sin){
     `UTC${f.off>=0?"+":""}${f.off} ${esc(nasc.tz)}, `+
     `${f.verao?"horário de verão em vigor":"horário normal"} · casas ${esc(mapa.sistema)}`;
 
+  const PAGO={posicoes:1,aspectos:1,prev:1,sin:1,numero:1};
   const abas=[["inicio","Boas-vindas"],["horo","Horóscopo"],["roda","Roda"],["posicoes","Posições"],["aspectos","Aspectos"],
     ["perfil","Perfil"],["numero","Numerologia"],["prev",`Previsões ${ano}`]];
   abas.push(["sin","Compatibilidade"]);
   if(!abas.some(([k])=>k===ABA))ABA="inicio";
   $("tri").hidden=ABA==="inicio";
   $("tabs").innerHTML=abas.map(([k,r])=>
-    `<button role="tab" data-k="${k}" aria-selected="${k===ABA}"><span class="tg">${TAB_GL[k]||""}\uFE0E</span> ${r}</button>`).join("");
+    `<button role="tab" data-k="${k}" aria-selected="${k===ABA}"><span class="tg">${TAB_GL[k]||""}\uFE0E</span> ${r}${PAGO[k]?` <i class="lk" title="Parte paga, em breve">${k==="numero"?"parte":"pago"}</i>`:""}</button>`).join("");
   $("paineis").innerHTML=abas.map(([k])=>
     `<div class="painel ${k===ABA?(DIR||"entra"):""}" id="p-${k}" ${k===ABA?"":"hidden"}></div>`).join("");
   DIR="";
@@ -2378,6 +2379,17 @@ function render(mapa,ano,tr,num,sin){
     neste ano. Acontece, e nenhum app costuma mostrar.</div>`;
   $("p-prev").innerHTML=p;
   $("p-sin").innerHTML=sin?painelSinastria(sin):amorVazio();
+  /* ---- grátis x pago: Sol, Lua, Ascendente, roda, perfil e Caminho de vida ficam abertos ---- */
+  const trava=(tit,txt,plano)=>`<aside class="trava"><b>${tit}</b><p>${txt}</p><a href="../#planos">Entrar na lista: ${plano}</a><span>Ainda não lançado. Sol, Lua e Ascendente, a roda, o perfil e o seu Caminho de vida continuam grátis.</span></aside>`;
+  $("p-posicoes").innerHTML=trava("Posições e casas, no mapa completo","Todos os planetas e pontos, em qual casa cada um cai e o que isso quer dizer na sua vida.","Mapa completo");
+  $("p-aspectos").innerHTML=trava("Aspectos, no mapa completo","Como os seus planetas conversam entre si, do mais exato ao mais frouxo.","Mapa completo");
+  $("p-prev").innerHTML=trava(`Previsões ${ano} no seu mapa, no mapa completo`,"Os trânsitos do ano sobre o seu mapa, com as datas que mais pesam.","Mapa completo");
+  $("p-sin").innerHTML=trava("Compatibilidade, no mapa completo","O mapa de vocês dois, lado a lado.","Mapa completo");
+  $("p-numero").innerHTML=`<div class="nums"><div><div class="k">Caminho de vida</div><div class="v">${n.cv}</div><div class="d">${TEMAS[n.cv]}</div></div></div>`+
+    `<div class="item" data-mark="${n.cv}"><div class="cab"><b>${NUM_CTX.cv.nome} ${n.cv}</b></div>`+
+    `<p class="resumo">${NUM_T[n.cv].luz.split(";")[0].charAt(0).toUpperCase()+NUM_T[n.cv].luz.split(";")[0].slice(1)}.</p>`+
+    `<p class="expl">${fraseNumero("cv",n.cv)}</p></div>`+
+    trava("Numerologia completa","Aniversário, ano pessoal, pináculo atual e a leitura de cada um. Vendida separada ou junto com o mapa, em combo.","Numerologia ou combo");
   const TIT={inicio:["Boas-vindas","Um primeiro olhar, sem compromisso, sobre o seu mapa"],
     horo:["Horóscopo","O céu de hoje, da semana e do mês, lido no seu mapa"],
     roda:["A roda do mapa","O céu da hora em que você nasceu, desenhado com régua e compasso digitais"],
