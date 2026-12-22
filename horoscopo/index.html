@@ -150,7 +150,7 @@ a{color:var(--luar)}
 .sw-item p{margin:2px 0 0;color:#d6d1de;font-size:14.5px;line-height:1.5}
 .sw-dica{margin-top:var(--sp3);padding-top:var(--sp3);border-top:1px dashed #ffffff26;color:#d6d1de;font-size:14.5px;line-height:1.5}
 .sw-dica b{color:#e4bb72}
-</style>
+.ars .ar{padding:10px 12px!important}.ars .ar-r{margin:4px 0 0!important;font-size:14px!important}</style>
 <style>
 main>*:not(#livre){display:none!important}
 #livre{max-width:760px;margin:0 auto;padding:18px 16px 40px}
@@ -2834,6 +2834,7 @@ horoConteudo=function(m){return filtra(_hc(m));};
 function filtra(h){
   h=h.replace(/do seu mapa/g,"do mapa do seu signo").replace(/no seu mapa/g,"no mapa do seu signo").replace(/o seu mapa/g,"o mapa do seu signo").replace(/seu mapa/g,"o mapa do seu signo");
   h=h.replace(/, \d\u00ba decanato, regido por [^.]+\./g,".").replace(/Sol natal/g,"Sol do signo").replace(/<b>Sol<\/b> natal/g,"<b>Sol</b> do signo").replace(/(Sol|Lua|Mercúrio|Vênus|Marte) natal/g,"$1 do signo").replace(/seu Sol natal/g,"seu Sol").replace(/Seu Sol:/g,"Seu signo:");
+  h=h.replace(/<details class="ar-why">[\s\S]*?<\/details>/g,"").replace(/<p class="ar-d">[\s\S]*?<\/p>/g,"");
   const i=h.lastIndexOf('<div class="nota">');
   let corpo=i>=0?h.slice(0,i):h;
   for(const t of ["<h3>Datas do m\u00eas</h3>","<h3>O que muda na semana</h3>","<h3>Planetas pessoais no m\u00eas</h3>"]){
