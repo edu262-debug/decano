@@ -199,6 +199,15 @@ footer a{color:var(--ouro)}
 <div class="sgs"><a href="horoscopo/#aries"><b>♈︎</b>Áries</a><a href="horoscopo/#touro"><b>♉︎</b>Touro</a><a href="horoscopo/#gemeos"><b>♊︎</b>Gêmeos</a><a href="horoscopo/#cancer"><b>♋︎</b>Câncer</a><a href="horoscopo/#leao"><b>♌︎</b>Leão</a><a href="horoscopo/#virgem"><b>♍︎</b>Virgem</a><a href="horoscopo/#libra"><b>♎︎</b>Libra</a><a href="horoscopo/#escorpiao"><b>♏︎</b>Escorpião</a><a href="horoscopo/#sagitario"><b>♐︎</b>Sagitário</a><a href="horoscopo/#capricornio"><b>♑︎</b>Capricórnio</a><a href="horoscopo/#aquario"><b>♒︎</b>Aquário</a><a href="horoscopo/#peixes"><b>♓︎</b>Peixes</a></div>
 </section>
 
+<section id="numerologia" class="reveal">
+<p class="eyebrow mono">// grátis</p>
+<h2>Seu Caminho de vida</h2>
+<p class="lead">O número mais importante da numerologia, calculado agora pela sua data de nascimento. A conta roda no seu navegador e nada é enviado.</p>
+<form id="fNum" class="numf" novalidate><label for="dNum" class="nota" style="display:block;margin-bottom:8px">Data de nascimento</label>
+<div class="row"><input type="date" id="dNum" min="1900-01-01" max="2100-12-31" required aria-label="Data de nascimento"><button class="btn sol" type="submit">Ver meu número</button></div></form>
+<div id="rNum" class="numr" hidden aria-live="polite"><div class="nn" id="nNum"></div><div><h3 id="tNum"></h3><p id="pNum"></p><p class="nota" id="oNum"></p><a class="btn o" href="#planos">Quero a numerologia completa</a></div></div>
+</section>
+
 <section class="reveal">
 <p class="eyebrow mono">// matérias</p>
 <h2>2027: o que vem por aí</h2>
@@ -251,11 +260,12 @@ footer a{color:var(--ouro)}
 <p class="lead">O básico fica aberto para todo mundo. A leitura feita para você terá duas formas.</p>
 <div class="plans tres">
 <div class="plan"><p class="pr" style="margin-top:0">Grátis</p><h3>Horóscopo e matérias</h3>
-<ul style="margin-top:14px"><li>Horóscopo do dia, da semana e do mês pelo seu signo</li><li>Previsões e cores de 2027</li><li>Sem cadastro</li></ul>
+<ul style="margin-top:14px"><li>Horóscopo do dia, da semana e do mês pelo seu signo</li><li>Previsões e cores de 2027</li><li>Sol, Lua, ascendente e Caminho de vida</li><li>Sem cadastro</li></ul>
 <a class="btn sol" href="#signos">Ver meu horóscopo</a></div>
-<div class="plan d"><p class="pr" style="margin-top:0">Pagamento único · em breve</p><h3>Mapa completo</h3><p class="val">R$ 34,90</p>
-<ul style="margin-top:14px"><li>Mapa astral e numerologia completos</li><li>Previsões de 2027 para o seu mapa</li><li>Leitura detalhada, para guardar</li></ul>
-<a class="btn o" href="mapa/">Experimentar o mapa</a></div>
+<div class="plan d"><p class="pr" style="margin-top:0">Pagamento único · em breve</p><h3>Mapa e numerologia</h3>
+<ul class="pl"><li><span>Mapa astral completo</span><b>R$ 34,90</b></li><li><span>Numerologia completa</span><b>R$ 19,90</b></li><li class="top"><span>Os dois juntos (combo)</span><b>R$ 44,90</b></li></ul>
+<ul style="margin-top:14px"><li>Posições, casas, aspectos e previsões de 2027 no seu mapa</li><li>Numerologia: aniversário, ano pessoal e pináculo</li><li>Compatibilidade e leitura para guardar</li></ul>
+<a class="btn o" href="mapa/">Experimentar o mapa grátis</a></div>
 <div class="plan"><p class="pr" style="margin-top:0">Assinatura · em breve</p><h3>Leituras personalizadas</h3><p class="val">R$ 14,90<small>/mês</small></p><p class="nota" style="margin:-6px 0 0">ou R$ 119 por ano</p>
 <ul style="margin-top:14px"><li>Leitura diária, semanal e mensal no seu mapa</li><li>Compatibilidade com quem você ama</li><li>Cancele quando quiser</li></ul>
 <span class="nota" style="display:block">Ainda não lançada.</span></div>
@@ -295,7 +305,10 @@ footer a{color:var(--ouro)}
 </section>
 
 <footer>
-<style>.plan .val{font:500 30px/1.1 Georgia,serif;color:var(--ouro);margin:6px 0 12px}.plan .val small{font:400 14px var(--sans,sans-serif);color:#a2abc0;margin-left:4px}</style>
+<style>.plan .pl{list-style:none;margin:6px 0 4px;padding:0}.plan .pl li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);color:var(--ink)}.plan .pl li:before{content:none}.plan .pl b{font:500 20px/1 Georgia,serif;color:var(--ouro);white-space:nowrap}.plan .pl .top{border-bottom:0}.plan .pl .top span{font-weight:600}
+.numf .row{display:flex;gap:8px;flex-wrap:wrap}.numf input{flex:1 1 180px;min-width:0;background:#05070e;border:1px solid var(--line);border-radius:99px;padding:14px 18px;color:var(--ink);font:400 15px var(--sans);color-scheme:dark}
+.numr{display:flex;gap:20px;align-items:center;margin-top:20px;padding:22px;border:1px solid #e4bb7244;border-radius:20px;background:linear-gradient(160deg,#171d33cc,#0b0e19cc)}.numr .nn{font:400 72px/1 Georgia,serif;color:var(--ouro);min-width:80px;text-align:center}.numr h3{margin:0 0 6px;font:400 22px/1.2 var(--display)}.numr p{margin:0 0 10px}@media(max-width:520px){.numr{flex-direction:column;text-align:center}}
+.plan .val{font:500 30px/1.1 Georgia,serif;color:var(--ouro);margin:6px 0 12px}.plan .val small{font:400 14px var(--sans,sans-serif);color:#a2abc0;margin-left:4px}</style>
 <style>.parc{font-size:12px;line-height:1.5;color:#a2abc0;margin:14px 0 0;padding-top:12px;border-top:1px solid #e4bb7222}.parc b{color:#f0ece4}.pt{text-align:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#a2abc0;margin:0 0 12px}</style>
 <p style="text-align:center;margin:0 0 14px"><a href="#planos" style="color:var(--ouro)">Mapa completo e assinatura: entrar na lista</a></p>
 <style>.gip{max-width:520px;margin:0 auto 34px;padding:22px 22px 24px;border:1px solid #e4bb7233;border-radius:18px;background:#0b0e19aa;text-align:center}.gip small{display:block;letter-spacing:.18em;text-transform:uppercase;color:#e4bb72;font-size:11px;margin-bottom:8px}.gip h3{margin:0 0 8px;font:500 22px/1.2 Georgia,serif;color:#f0ece4}.gip h3::before{content:none}.gip p{margin:0 0 16px;color:#a9a4b8;font-size:14px;line-height:1.55}.gip a.wa{display:inline-block;padding:12px 24px;border-radius:99px;border:1.5px solid #e4bb72aa;color:#e4bb72;font:600 15px system-ui,sans-serif;text-decoration:none;background:#e4bb7214}.gip a.wa:hover{background:#e4bb7228}.gip-foto{position:relative;width:210px;height:210px;margin:0 auto 14px}.gip-foto img{position:absolute;inset:39px;width:132px;height:132px;border-radius:50%;object-fit:cover;border:2px solid #e4bb72;box-shadow:0 0 22px #e4bb7255,0 0 0 5px #0b0e19}.gip-orb{position:absolute;inset:0;border-radius:50%;border:1px solid #e4bb7233;animation:gipgira 46s linear infinite}.gip-orb.b{inset:18px;border:1px dashed #8fa6ff44;animation-duration:30s;animation-direction:reverse}.gip-orb i{position:absolute;left:50%;top:50%;width:0;height:0;font-style:normal}.gip-orb i span{position:absolute;left:-11px;top:-11px;width:22px;height:22px;line-height:22px;text-align:center;font-size:21px;color:#e4bb72;text-shadow:0 0 8px #e4bb72aa;animation:gipcontra 46s linear infinite}.gip-orb.b i span{animation:gipcontra2 30s linear infinite;font-size:15px;color:#b9c6ff;text-shadow:0 0 6px #8fa6ffaa}.gip-orb.b i:nth-child(n){}@keyframes gipgira{to{transform:rotate(360deg)}}@keyframes gipcontra{from{transform:rotate(calc(var(--a) * -1))}to{transform:rotate(calc(var(--a) * -1 - 360deg))}}@keyframes gipcontra2{from{transform:rotate(calc(var(--a) * -1))}to{transform:rotate(calc(var(--a) * -1 + 360deg))}}@media(prefers-reduced-motion:reduce){.gip-orb,.gip-orb i span{animation:none!important}}</style><p class="pt">Parceiros</p>
@@ -488,5 +501,16 @@ var e=document.getElementById("decTicks");if(e)e.innerHTML=t})();
 })();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+<script>
+(function(){var D={"1": ["início, iniciativa, decidir sozinho", "iniciativa, independência e liderança; abre caminho e decide sozinho"], "2": ["espera, parceria, deixar amadurecer", "cooperação, sensibilidade e mediação; funciona bem em dupla e percebe o outro"], "3": ["expressão, circulação, visibilidade", "comunicação, criatividade e sociabilidade; expressa e anima o ambiente"], "4": ["trabalho de base, método, consolidação", "ordem, método e trabalho constante; constrói com base sólida"], "5": ["movimento, mudança, ruptura de rotina", "liberdade, versatilidade e curiosidade; gosta de movimento e de experiência"], "6": ["responsabilidade, casa, cuidado com outros", "cuidado, responsabilidade e senso estético; zela por família e comunidade"], "7": ["recolhimento, estudo, revisão interna", "análise, estudo e vida interior; precisa entender a fundo"], "8": ["realização material, poder, colheita", "realização, autoridade e jeito para organizar recursos e dinheiro"], "9": ["encerramento, limpeza, soltar o que acabou", "humanidade, generosidade e visão ampla; sabe encerrar ciclos"], "11": ["intuição elevada, exposição, tensão nervosa", "intuição e sensibilidade intensas, capacidade de inspirar; número mestre que vibra também como 2"], "22": ["construção de grande escala", "capacidade de construir em grande escala, unindo visão e método; número mestre que vibra também como 4"], "33": ["serviço, ensino, entrega", "serviço, ensino e cuidado em escala ampla; número mestre que vibra também como 6. É o mais raro e o menos consensual entre as escolas, o que já é motivo para desconfiar um pouquinho de quem promete um 33"]};
+function red(n){while(n>9){if(n==11||n==22||n==33)return n;n=String(n).split("").reduce(function(a,c){return a+ +c},0)}return n}
+var f=document.getElementById("fNum");if(!f)return;
+f.addEventListener("submit",function(e){e.preventDefault();var v=document.getElementById("dNum").value;var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m)return;
+var y=+m[1],mo=+m[2],d=+m[3];var cv=red(red(d)+red(mo)+red(y));var t=D[cv];
+document.getElementById("nNum").textContent=cv;document.getElementById("tNum").textContent="Caminho de vida "+cv;
+var p=t[1];document.getElementById("pNum").textContent=p.charAt(0).toUpperCase()+p.slice(1)+".";
+document.getElementById("oNum").textContent="Tema de fundo: "+t[0]+". Leitura simbólica, sem validação científica.";
+document.getElementById("rNum").hidden=false});})();
+</script>
 </body>
 </html>
