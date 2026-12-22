@@ -189,6 +189,39 @@ footer a{color:var(--ouro)}
 .sgs a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 4px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#171d33cc,#0b0e19cc);color:var(--ink);text-decoration:none;font:500 13px var(--sans);transition:.25s}
 .sgs a b{font:400 30px/1 var(--display);color:var(--ouro)}.sgs a:hover{border-color:#e4bb72aa;transform:translateY(-3px)}
 .mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(max-width:640px){.mats{grid-template-columns:1fr}}
+.noticias{position:relative;padding:30px 16px 24px;border-radius:28px;border:1px solid #e4bb7266;background:radial-gradient(120% 80% at 0% 0%,#e4bb7233,transparent 60%),linear-gradient(180deg,#241a0a,#120d06)}
+.noticias h2{color:#fff5e0}.noticias .lead{color:#d9c9a6}.noticias .eyebrow{color:var(--ouro)}
+.noticias .novo{display:inline-block;margin-right:8px;padding:3px 9px;border-radius:99px;background:var(--ouro);color:var(--on-ouro);font:700 11px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.noticias .mats{gap:12px}
+.noticias .mats .card{height:100%;padding:18px 18px 16px;background:#0e0a05cc;border:1px solid #e4bb7233;border-left:4px solid var(--ouro);border-radius:16px}
+.noticias .mats .card h3{color:#fff5e0;font-size:20px}.noticias .mats .card p{color:#cdbf9f}
+.noticias .rd{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font:600 14px var(--sans);font-style:normal;color:var(--ouro)}.noticias .rd i{font-style:normal;font-size:18px;transition:.25s}
+.noticias .mats a:hover .rd i,.noticias .mats a:active .rd i{transform:translateX(5px)}
+.noticias .mats a:hover .card{border-color:#e4bb72aa;transform:translateY(-2px)}
+.noticias .mats a:first-child{grid-column:1/-1}
+.noticias .mats a:first-child .card{background:linear-gradient(135deg,#f3d08a,#e4bb72 55%,#c99a4a);border:0;padding:24px 22px 20px;box-shadow:0 14px 40px #e4bb7233}
+.noticias .mats a:first-child .card h3{color:var(--on-ouro);font-size:26px;line-height:1.15}.noticias .mats a:first-child .card p{color:#3a2a0e;font-size:16px}.noticias .mats a:first-child .rd{color:var(--on-ouro)}
+@media(min-width:641px){.noticias{padding:38px 32px 32px}}
+.band,.noticias{margin-top:34px;margin-bottom:34px}.band{padding:28px 16px;border-radius:28px;border:1px solid #8fa6ff33;background:radial-gradient(120% 80% at 100% 0%,#8fa6ff22,transparent 60%),linear-gradient(180deg,#0f1530,#0a0e1f)}
+.band .lead{margin-bottom:18px}
+.desliza{display:none}
+@media(max-width:640px){
+.noticias .mats{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:2px 16px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.noticias .mats::-webkit-scrollbar{display:none}
+.noticias .mats a{flex:0 0 78%;scroll-snap-align:start}
+.noticias .mats a:first-child{flex:0 0 88%}
+.noticias .mats a:last-child{margin-right:16px}
+.noticias .desliza{display:block;margin:-4px 0 12px;color:var(--ouro);font:600 13px var(--sans);animation:dz 1.8s ease-in-out infinite}
+@keyframes dz{50%{transform:translateX(6px)}}
+#decano .fig{display:none}
+#decano .dec{grid-template-columns:1fr}
+section[class*="reveal"]>.grid>.card{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:start;padding:16px}
+section[class*="reveal"]>.grid>.card .ic{grid-row:1/3;margin:0}
+section[class*="reveal"]>.grid>.card h3{margin:0 0 4px}
+section[class*="reveal"]>.grid>.card p{margin:0}
+}
+@media(prefers-reduced-motion:reduce){.noticias .desliza{animation:none}}
+@media(min-width:641px){.band{padding:36px 32px}}
 .mats a{display:block;text-decoration:none;color:inherit}.mats .card{padding:16px 18px}.mats .card h3{font:400 20px/1.25 var(--display);margin:0 0 6px}.mats .card p{margin:0;font-size:15px}
 .plans.tres{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:860px){.plans.tres{grid-template-columns:1fr}}
 .aviso{max-width:520px;margin:26px auto 0;text-align:center}</style>
@@ -199,7 +232,7 @@ footer a{color:var(--ouro)}
 <div class="sgs"><a href="horoscopo/#aries"><b>♈︎</b>Áries</a><a href="horoscopo/#touro"><b>♉︎</b>Touro</a><a href="horoscopo/#gemeos"><b>♊︎</b>Gêmeos</a><a href="horoscopo/#cancer"><b>♋︎</b>Câncer</a><a href="horoscopo/#leao"><b>♌︎</b>Leão</a><a href="horoscopo/#virgem"><b>♍︎</b>Virgem</a><a href="horoscopo/#libra"><b>♎︎</b>Libra</a><a href="horoscopo/#escorpiao"><b>♏︎</b>Escorpião</a><a href="horoscopo/#sagitario"><b>♐︎</b>Sagitário</a><a href="horoscopo/#capricornio"><b>♑︎</b>Capricórnio</a><a href="horoscopo/#aquario"><b>♒︎</b>Aquário</a><a href="horoscopo/#peixes"><b>♓︎</b>Peixes</a></div>
 </section>
 
-<section id="numerologia" class="reveal">
+<section id="numerologia" class="reveal band">
 <p class="eyebrow mono">// grátis</p>
 <h2>Seu Caminho de vida</h2>
 <p class="lead">O número mais importante da numerologia, calculado agora pela sua data de nascimento. A conta roda no seu navegador e nada é enviado.</p>
@@ -208,11 +241,11 @@ footer a{color:var(--ouro)}
 <div id="rNum" class="numr" hidden aria-live="polite"><div class="nn" id="nNum"></div><div><h3 id="tNum"></h3><p id="pNum"></p><p class="nota" id="oNum"></p><a class="btn o" href="#planos">Quero a numerologia completa</a></div></div>
 </section>
 
-<section class="reveal">
-<p class="eyebrow mono">// matérias</p>
+<section class="reveal noticias" id="materias">
+<p class="eyebrow mono"><span class="novo">Novo</span> matérias grátis</p>
 <h2>2027: o que vem por aí</h2>
-<p class="lead">Matérias grátis para entender o ano que vem.</p>
-<div class="mats"><a href="sucesso-profissional-2027/"><div class="card"><h3>Signos com mais sucesso profissional em 2027</h3><p>Quem tem Júpiter e o eclipse a favor da carreira.</p></div></a><a href="amor-2027/"><div class="card"><h3>Signos com mais sorte no amor em 2027</h3><p>Romance, compromisso e recomeços, signo a signo.</p></div></a><a href="dinheiro-2027/"><div class="card"><h3>Signos que vão crescer no dinheiro em 2027</h3><p>Quem tem vento a favor e quem deve ter cautela.</p></div></a><a href="previsoes-2027/"><div class="card"><h3>Previsões 2027 para cada signo</h3><p>Os 12 signos, com Júpiter, Saturno e os eclipses.</p></div></a><a href="jupiter-em-virgem-2027/"><div class="card"><h3>Júpiter em Virgem: o que muda no seu signo</h3><p>A virada de 26 de julho, casa por casa.</p></div></a><a href="eclipses-2027/"><div class="card"><h3>Eclipses de 2027: datas e efeitos</h3><p>Anular em fevereiro e total em agosto.</p></div></a><a href="retrogradacoes-2027/"><div class="card"><h3>Retrogradações de 2027: calendário</h3><p>Mercúrio, Marte e Saturno, com datas.</p></div></a><a href="cores-2027/"><div class="card"><h3>As cores de 2027</h3><p>Aqua Splash e uma cor para cada signo.</p></div></a></div>
+<p class="lead">Oito leituras para entender o ano que vem. Toque e leia, sem cadastro.</p>
+<p class="desliza">Deslize para o lado para ver todas →</p><div class="mats"><a href="sucesso-profissional-2027/"><div class="card"><h3>Signos com mais sucesso profissional em 2027</h3><p>Quem tem Júpiter e o eclipse a favor da carreira.</p><em class="rd">Ler matéria <i>→</i></em></div></a><a href="amor-2027/"><div class="card"><h3>Signos com mais sorte no amor em 2027</h3><p>Romance, compromisso e recomeços, signo a signo.</p><em class="rd">Ler matéria <i>→</i></em></div></a><a href="dinheiro-2027/"><div class="card"><h3>Signos que vão crescer no dinheiro em 2027</h3><p>Quem tem vento a favor e quem deve ter cautela.</p><em class="rd">Ler matéria <i>→</i></em></div></a><a href="previsoes-2027/"><div class="card"><h3>Previsões 2027 para cada signo</h3><p>Os 12 signos, com Júpiter, Saturno e os eclipses.</p><em class="rd">Ler matéria <i>→</i></em></div></a><a href="jupiter-em-virgem-2027/"><div class="card"><h3>Júpiter em Virgem: o que muda no seu signo</h3><p>A virada de 26 de julho, casa por casa.</p><em class="rd">Ler matéria <i>→</i></em></div></a><a href="eclipses-2027/"><div class="card"><h3>Eclipses de 2027: datas e efeitos</h3><p>Anular em fevereiro e total em agosto.</p><em class="rd">Ler matéria <i>→</i></em></div></a><a href="retrogradacoes-2027/"><div class="card"><h3>Retrogradações de 2027: calendário</h3><p>Mercúrio, Marte e Saturno, com datas.</p><em class="rd">Ler matéria <i>→</i></em></div></a><a href="cores-2027/"><div class="card"><h3>As cores de 2027</h3><p>Aqua Splash e uma cor para cada signo.</p><em class="rd">Ler matéria <i>→</i></em></div></a></div>
 </section>
 
 <style>.ctaband{border:1px solid #e4bb7244;border-radius:20px;padding:26px 22px;text-align:center;background:linear-gradient(160deg,#171d33cc,#0b0e19cc)}.ctaband h3{font:400 26px/1.2 var(--display);margin:0 0 8px}.ctaband p{color:var(--mut,#a2abc0);margin:0 0 18px}</style>
@@ -243,7 +276,7 @@ footer a{color:var(--ouro)}
 </ul></div></div>
 </section>
 
-<section class="reveal">
+<section class="reveal band">
 <p class="eyebrow mono">// passo a passo</p>
 <h2>Como funciona</h2>
 <p class="lead">Três passos, nenhum cadastro.</p>
