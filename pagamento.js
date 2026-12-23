@@ -24,6 +24,13 @@
 
   /* o que a pessoa já comprou, lido do cache do aparelho */
   D.acesso = function () { var c = ler(); return (c && c.acesso) || []; };
+  D.token = function () { var c = ler(); return (c && c.t) || ""; };
+  D.perfil = function (acao, extra) {
+    var t = D.token(); if (!ativo || !t) return Promise.resolve(null);
+    return fetch(API + "/api/perfil", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ t: t, acao: acao }, extra || {})) })
+      .then(function (r) { return r.json().then(function (d) { d.status = r.status; return d; }); })
+      .catch(function () { return null; });
+  };
   D.email = function () { var c = ler(); return (c && c.email) || ""; };
   D.tem = function (k) { return D.acesso().indexOf(k) >= 0; };
   D.ativo = ativo;
