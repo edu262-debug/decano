@@ -1,0 +1,43 @@
+name: Semana personalizada por e-mail
+
+on:
+  schedule:
+    - cron: "30 11 * * 1"   # segunda, 11:30 UTC = 08:30 em Brasília (o Cloudflare manda o aviso geral às 09:00)
+  workflow_dispatch:
+    inputs:
+      seco:
+        description: "Só calcular e mostrar, sem enviar (1 = sim)"
+        default: "0"
+      semana:
+        description: "Data AAAA-MM-DD de qualquer dia da semana desejada (vazio = automática)"
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: semana-personalizada
+  cancel-in-progress: false
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Preparar o motor de cálculo a partir do site
+        working-directory: robo
+        run: |
+          npm install --no-audit --no-fund
+          node extrai.mjs ../mapa/index.html
+      - name: Calcular e enviar a semana de cada assinante
+        working-directory: robo
+        env:
+          ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
+          WORKER_URL: https://decano-pagamento.edu262.workers.dev
+          SECO: ${{ github.event.inputs.seco }}
+          SEMANA: ${{ github.event.inputs.semana }}
+        run: node semanal.mjs
