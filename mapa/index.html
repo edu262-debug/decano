@@ -8,7 +8,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seu mapa astral e numerológico · Decano</title>
-<meta name="description" content="Calcule o seu mapa astral e a sua numerologia de graça. A conta roda no seu navegador e nenhum dado seu é enviado.">
+<meta name="description" content="Calcule o seu mapa astral e a sua numerologia de graça. A conta roda no seu navegador e nenhum dado seu é enviado, a menos que você peça a semana por e-mail.">
 <meta property="og:title" content="Decano · mapa astral e numerologia">
 <meta property="og:description" content="Descubra o que as estrelas acham de você. A conta roda no seu navegador.">
 <meta property="og:type" content="website">
@@ -550,11 +550,13 @@ h3::before{content:"✦";color:var(--ouro);font-size:10px;margin-right:var(--sp2
   <label class="guia"><input type="checkbox" id="tgExpl"> Virar todas as cartas</label>
   <div class="tabs" id="tabs" role="tablist"></div>
   <div id="paineis"></div>
+  <aside class="semmail" id="semmail" hidden></aside>
   <aside class="ctamapa" id="ctamapa"><b>Quer ir além?</b> O <b>mapa completo</b> (posições, casas, aspectos, previsões de 2027 e compatibilidade) custa R$ 34,90 e a <b>numerologia completa</b>, R$ 19,90, em pagamento único. Os dois juntos saem por R$ 44,90. Há também a <b>assinatura</b> com leituras diárias, semanais e mensais, por e-mail. <a href="../#planos">Ver os planos</a> · <a href="../acesso/">Já comprei</a></aside>
 </div>
 
 </div>
 
+<style>.semmail{margin:var(--sp8,32px) 0 0;padding:20px;border:1px solid #e4bb7255;border-radius:16px;background:#e4bb720f;font:400 15px/1.55 var(--sans);color:var(--ink-muted)}.semmail b.t{display:block;font:500 20px/1.25 var(--display,Georgia,serif);color:var(--ink);margin-bottom:6px}.semmail p{margin:0 0 12px}.semmail label{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;font-size:14px;line-height:1.5}.semmail input[type=checkbox]{margin-top:3px;width:20px;height:20px;flex:none}.semmail button{padding:12px 22px;border-radius:99px;border:0;font:600 16px var(--sans);background:linear-gradient(135deg,#fff0c8,#e4bb72);color:#1a1206;cursor:pointer}.semmail button.sec{background:none;border:1.5px solid #e4bb72aa;color:var(--ouro)}.semmail button[disabled]{opacity:.6}.semmail .ms{margin:12px 0 0;font-size:14px}.semmail a{color:var(--ouro)}</style>
 <style>.trava{margin:20px 0;padding:22px 20px;border:1px solid #e4bb7244;border-radius:16px;background:#e4bb720d;color:var(--ink-muted)}.trava b{display:block;font:500 20px/1.25 var(--display,Georgia,serif);color:var(--ink);margin-bottom:6px}.trava p{margin:0 0 14px}.trava a{display:inline-block;padding:10px 20px;border-radius:99px;border:1.5px solid #e4bb72aa;color:var(--ouro);text-decoration:none;font-weight:600}.trava span{display:block;margin-top:12px;font-size:13px;opacity:.8}.lk{font:600 9px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ouro);border:1px solid #e4bb7266;border-radius:99px;padding:2px 5px;margin-left:4px;font-style:normal;vertical-align:middle}.ctamapa{margin:var(--sp8,32px) 0 0;padding:18px 20px;border:1px solid #e4bb7244;border-radius:16px;background:#e4bb720d;font:400 15px/1.55 var(--sans);color:var(--ink-muted)}.ctamapa b{color:var(--ink)}.ctamapa a{display:inline-block;margin-top:10px;padding:10px 20px;border-radius:99px;border:1.5px solid #e4bb72aa;color:var(--ouro);text-decoration:none;font-weight:600}</style>
 <style>
 footer{font:400 12px/16px var(--sans);color:var(--ink-faint);margin-top:var(--sp12);
@@ -2213,8 +2215,44 @@ document.addEventListener("click",e=>{
 });
 
 let ULT=null;
+
+/* ---- semana personalizada por e-mail (só para quem comprou; envia os dados de nascimento ao servidor com autorização) ---- */
+function cartaoSemana(mapa){
+  const box=$("semmail"); if(!box)return;
+  const D=window.Decano;
+  if(!D||!D.ativo||!D.token||!D.token()||!(D.acesso&&D.acesso().length)){box.hidden=true;return;}
+  box.hidden=false;
+  const n=mapa.nasc; let ocupado=false;
+  const pinta=(h)=>{box.innerHTML=h;};
+  const msg=(t,erro)=>{const e=box.querySelector(".ms");if(e){e.textContent=t;e.style.color=erro?"#f09a84":"";}};
+  const aberto=()=>{
+    pinta(`<b class="t">Receba a sua semana por e-mail</b><p>Toda segunda de manhã, um e-mail com o que o céu da semana faz no <b>seu</b> mapa: destaque, cuidado, trabalho, dinheiro, amor e saúde. Para isso guardamos a sua data, hora e cidade de nascimento (${esc(n.local||"coordenadas informadas")}).</p>
+      <label><input type="checkbox" id="smOk"><span>Autorizo o Decano a guardar minha data, hora e local de nascimento para calcular e enviar a minha semana por e-mail. Posso apagar esses dados quando quiser, aqui ou por um link em cada e-mail. Veja a <a href="/privacidade/" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
+      <button type="button" id="smGo">Quero receber</button><p class="ms" role="status" aria-live="polite"></p>`);
+    box.querySelector("#smGo").onclick=()=>{
+      if(ocupado)return;
+      if(!box.querySelector("#smOk").checked){msg("Marque a caixa para autorizar.",true);return;}
+      ocupado=true; box.querySelector("#smGo").disabled=true; msg("Salvando…");
+      D.perfil("salvar",{consentimento:true,nasc:{y:n.y,mo:n.mo,dd:n.dd,hh:n.hh,mi:n.mi,lat:n.lat,lon:n.lon,tz:n.tz,local:n.local||""}}).then(d=>{
+        ocupado=false;
+        if(d&&d.ok){ativo(n.local||"");return;}
+        box.querySelector("#smGo").disabled=false;
+        msg(d&&d.status===401?"Seu link de acesso expirou. Abra o link do e-mail de compra de novo.":d&&d.erro==="dados_invalidos"?"Não consegui validar esses dados de nascimento.":"Não deu para salvar agora. Tente de novo em instantes.",true);
+      });
+    };
+  };
+  const ativo=(local)=>{
+    pinta(`<b class="t">Sua semana por e-mail está ligada</b><p>Você vai receber, toda segunda de manhã, a semana calculada para o mapa de nascimento guardado${local?" ("+esc(local)+")":""}. Quer outro mapa? Calcule de novo e toque em <b>Atualizar</b>.</p>
+      <button type="button" class="sec" id="smUp">Atualizar com este mapa</button> <button type="button" class="sec" id="smDel">Apagar meus dados</button><p class="ms" role="status" aria-live="polite"></p>`);
+    box.querySelector("#smUp").onclick=()=>{ aberto(); };
+    box.querySelector("#smDel").onclick=()=>{ if(ocupado)return; ocupado=true; D.perfil("apagar").then(d=>{ocupado=false; if(d&&d.ok){aberto();msg("Dados apagados. Você não receberá mais a semana personalizada.");}else msg("Não deu para apagar agora. Tente de novo.",true);}); };
+  };
+  pinta('<p class="ms">Carregando…</p>');
+  D.perfil("ver").then(d=>{ if(d&&d.ok&&d.tem)ativo(d.local); else aberto(); });
+}
 function render(mapa,ano,tr,num,sin){
   ULT=[mapa,ano,tr,num,sin];
+  try{cartaoSemana(mapa);}catch(_e){}
   const c={}; mapa.corpos.forEach(x=>c[x.nome]=x);
   $("tri").innerHTML=
     (mapa.nomePessoa?`<span style="flex:1 0 100%;font:400 30px/34px var(--display);color:var(--ink)">${esc(mapa.nomePessoa)}</span>`:"")+
