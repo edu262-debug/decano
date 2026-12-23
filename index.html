@@ -141,6 +141,20 @@ footer a{color:var(--ouro)}
 @keyframes lgdec{50%{opacity:.55}}
 .hero .logo-wrap{width:100%;margin:0 auto 6px}
 </style>
+<style>
+/* planos: mais largo no computador, 3 colunas com folga, botões e preços sem quebra de linha */
+#planos{--w:min(1120px,calc(100vw - 48px))}
+@media(min-width:1000px){#planos{width:var(--w);position:relative;left:50%;margin-left:calc(var(--w) / -2)}}
+@media(max-width:999px){#planos .plans.tres{grid-template-columns:minmax(0,1fr);max-width:560px;margin-left:auto;margin-right:auto}}
+.plans.tres{gap:20px}
+.plans.tres .plan{display:flex;flex-direction:column}
+.plans.tres .plan>.btn.sol{margin-top:auto;align-self:stretch;text-align:center}
+.plans.tres .plan>ul:not(.pl):not(.assin){margin-bottom:24px}
+.plan .assin button,.plan .buy .btn,.buy2 .btn{white-space:nowrap}
+.plan .assin button{font-size:15px;padding:12px 6px}
+.plan .pl li span{flex:1 1 auto}
+#planos .aviso{max-width:720px;margin-left:auto;margin-right:auto}
+</style>
 </head>
 <body>
 <canvas id="ceu" aria-hidden="true"></canvas>
@@ -310,7 +324,7 @@ section[class*="reveal"]>.grid>.card p{margin:0}
 </ul></div>
 </div>
 <div class="aviso"><p class="pr mono" style="color:var(--ouro);margin:0 0 10px">Pagamento seguro pelo Mercado Pago</p>
-<p class="nota" style="margin:0 0 14px">Pix, cartão ou boleto. Depois da confirmação, o link de acesso chega no seu e-mail. Compra única não tem mensalidade; a assinatura você cancela quando quiser.</p>
+<p class="nota" style="margin:0 0 14px">Compra única: Pix, cartão ou boleto. Assinatura: cartão. Depois da confirmação, o link de acesso chega no seu e-mail. Compra única não tem mensalidade; a assinatura você cancela quando quiser.</p>
 <a class="btn o" href="acesso/">Já comprei: abrir meu acesso</a></div>
 </section>
 
