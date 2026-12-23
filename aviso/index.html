@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avisos por e-mail · Decano</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#05070e">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<style>
+:root{color-scheme:dark;--ouro:#e4bb72;--luar:#8fa6ff;--ink:#f0ece4;--mut:#a2abc0;--line:#262e44}
+*{box-sizing:border-box}html{overflow-x:hidden}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 520px at 85% -10%,#1d2860 0,transparent 62%),#05070e}
+main{max-width:640px;margin:0 auto;padding:22px 18px 70px}
+h1{font:400 clamp(26px,6vw,34px)/1.15 Georgia,serif;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 20px;font-size:15px}
+.cx{border:1px solid #e4bb7233;border-radius:18px;padding:18px;background:#ffffff06;margin:0 0 16px}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 5px}
+input,select,textarea{width:100%;padding:12px 13px;font:16px system-ui,sans-serif;border-radius:12px;border:1px solid var(--line);background:#080b18;color:var(--ink)}
+textarea{min-height:170px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ouro);outline-offset:1px}
+.bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button{padding:13px 20px;border-radius:99px;border:0;font:600 15px system-ui,sans-serif;cursor:pointer;background:linear-gradient(135deg,#fff0c8,var(--ouro));color:#1a1206}
+button.o{background:none;border:1.5px solid #e4bb7266;color:var(--ouro)}
+button.p{background:#7a2a2a;color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.msg{margin:12px 0 0;font-size:14px;color:var(--mut);min-height:20px}.msg.ok{color:#5fc7bd}.msg.er{color:#f09a84}
+.mini{font-size:13px;color:var(--mut)}
+iframe{width:100%;height:560px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:12px}
+.ck{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;color:var(--ink)}.ck input{width:auto;margin-top:4px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Avisos por e-mail</h1>
+<p class="sub">Área privada. Escreva o aviso, veja a prévia, teste no seu e-mail e só então envie.</p>
+
+<div class="cx" id="cxEntrar">
+<label for="chave">Senha de envio</label>
+<input type="password" id="chave" autocomplete="current-password" placeholder="a senha que você criou no Cloudflare">
+<div class="bt"><button id="bEntrar" type="button">Entrar</button></div>
+<p class="msg" id="mEntrar" role="status"></p>
+</div>
+
+<div id="painel" hidden>
+<div class="cx" id="cxEstado"></div>
+<div class="cx">
+<label for="publico">Quem recebe</label>
+<select id="publico">
+<option value="todos">Todos que compraram ou assinam</option>
+<option value="mapa">Só quem tem o mapa</option>
+<option value="numero">Só quem tem a numerologia</option>
+<option value="assinatura">Só assinantes das leituras</option>
+</select>
+<p class="mini" id="qtd"></p>
+<label for="assunto">Assunto do e-mail</label><input id="assunto" maxlength="120" placeholder="Ex.: Sua semana no Decano">
+<label for="titulo">Título dentro do e-mail</label><input id="titulo" maxlength="120" placeholder="Ex.: O que muda esta semana">
+<label for="texto">Texto <span class="mini">(deixe uma linha em branco entre os parágrafos)</span></label><textarea id="texto" maxlength="3000"></textarea>
+<label for="botao">Texto do botão <span class="mini">(opcional)</span></label><input id="botao" maxlength="40" placeholder="Ex.: Ler a semana">
+<label for="link">Para onde o botão leva <span class="mini">(opcional; sem isso, abre o acesso da pessoa)</span></label><input id="link" maxlength="300" placeholder="/horoscopo/" autocapitalize="off">
+<div class="bt"><button class="o" id="bPrevia" type="button">Ver prévia</button></div>
+<iframe id="previa" title="Prévia do e-mail" sandbox hidden></iframe>
+</div>
+
+<div class="cx">
+<b>1. Teste primeiro</b>
+<label for="emailTeste">Seu e-mail</label><input type="email" id="emailTeste" placeholder="voce@email.com" inputmode="email">
+<div class="bt"><button class="o" id="bTeste" type="button">Enviar teste para mim</button></div>
+</div>
+
+<div class="cx">
+<b>2. Escolha como enviar</b>
+<div class="bt"><button class="o" id="bProg" type="button">Programar para segunda de manhã</button><button class="o" id="bCancela" type="button">Cancelar o programado</button></div>
+<p class="mini">O envio semanal sai sozinho toda segunda, por volta das 9h, só se houver um aviso programado.</p>
+<div class="ck"><input type="checkbox" id="ok"><label for="ok" style="margin:0;color:var(--ink)">Li a prévia e quero enviar agora, uma vez, para as pessoas do grupo escolhido.</label></div>
+<div class="bt"><button class="p" id="bAgora" type="button">Enviar novidade agora</button></div>
+</div>
+<p class="msg" id="msg" role="status"></p>
+</div>
+</main>
+<script>
+(function(){
+  var API="https://decano-pagamento.edu262.workers.dev/api/admin/aviso", chave="";
+  var $=function(i){return document.getElementById(i)};
+  function msg(t,c){var m=$("msg");m.textContent=t;m.className="msg "+(c||"")}
+  function campos(){return {publico:$("publico").value,assunto:$("assunto").value,titulo:$("titulo").value,texto:$("texto").value,botao:$("botao").value,link:$("link").value}}
+  function chama(corpo){
+    return fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+chave},body:JSON.stringify(corpo)})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(d){d._s=r.status;return d})})
+      .catch(function(){return {erro:"sem_rede",_s:0}});
+  }
+  var ERROS={nao_autorizado:"Senha incorreta.",faltam_campos:"Preencha assunto, título e texto.",link_invalido:"O link precisa começar com / (uma página do site) ou com o endereço do site.",botao_sem_link:"Se o botão tem texto, informe para onde ele leva.",email_invalido:"Confira o seu e-mail.",falta_confirmar:"Marque a confirmação antes de enviar.",aguarde_1_minuto:"Já houve um envio agora há pouco. Aguarde 1 minuto.",sem_rede:"Sem conexão com o servidor. Tente de novo."};
+  function erro(d){return ERROS[d.erro]||("Não deu certo ("+(d.erro||d._s)+").")}
+  function estado(){
+    chama({acao:"estado"}).then(function(d){
+      if(!d.ok)return; var h="";
+      h+= d.programado?"<b>Programado para a próxima segunda:</b><br>"+esc(d.programado.assunto)+"<br><span class='mini'>Para: "+esc(d.programado.publico)+"</span>":"<b>Nada programado para a próxima segunda.</b>";
+      if(d.ultimo){h+="<p class='mini' style='margin:10px 0 0'>Último envio: "+esc(d.ultimo.assunto)+" ("+esc(d.ultimo.tipo)+", "+new Date(d.ultimo.quando).toLocaleString("pt-BR")+"), "+d.ultimo.enviados+" enviados"+(d.ultimo.falhas?", "+d.ultimo.falhas+" com falha":"")+".</p>"}
+      $("cxEstado").innerHTML=h;
+    });
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function contar(){chama(Object.assign({acao:"contar"},{publico:$("publico").value})).then(function(d){$("qtd").textContent=d.ok?(d.total+(d.total===1?" pessoa recebe":" pessoas recebem")+" este aviso."):""})}
+  $("bEntrar").onclick=function(){
+    chave=$("chave").value; if(!chave){$("mEntrar").textContent="Digite a senha.";return}
+    $("mEntrar").textContent="Entrando…"; $("mEntrar").className="msg";
+    chama({acao:"estado"}).then(function(d){
+      if(!d.ok){$("mEntrar").textContent=erro(d);$("mEntrar").className="msg er";return}
+      $("cxEntrar").hidden=true;$("painel").hidden=false;estado();contar();
+    });
+  };
+  $("chave").addEventListener("keydown",function(e){if(e.key==="Enter")$("bEntrar").click()});
+  $("publico").onchange=contar;
+  $("bPrevia").onclick=function(){
+    msg("Montando a prévia…");
+    chama(Object.assign({acao:"previa"},campos())).then(function(d){
+      if(!d.ok){msg(erro(d),"er");return}
+      var f=$("previa");f.srcdoc=d.html;f.hidden=false;msg("Prévia pronta. É assim que a pessoa vê.","ok");f.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  };
+  $("bTeste").onclick=function(){
+    msg("Enviando o teste…");
+    chama(Object.assign({acao:"teste",email:$("emailTeste").value},campos())).then(function(d){msg(d.ok?"Teste enviado. Olhe a caixa de entrada (e o spam).":erro(d),d.ok?"ok":"er")});
+  };
+  $("bProg").onclick=function(){
+    chama(Object.assign({acao:"programar"},campos())).then(function(d){msg(d.ok?"Programado. Sai na próxima segunda de manhã.":erro(d),d.ok?"ok":"er");if(d.ok)estado()});
+  };
+  $("bCancela").onclick=function(){chama({acao:"cancelar"}).then(function(d){msg(d.ok?"Programação cancelada.":erro(d),d.ok?"ok":"er");estado()})};
+  $("bAgora").onclick=function(){
+    if(!$("ok").checked){msg("Marque a confirmação antes de enviar.","er");return}
+    $("bAgora").disabled=true;msg("Enviando…");
+    chama(Object.assign({acao:"enviar",confirmar:true},campos())).then(function(d){
+      $("bAgora").disabled=false;
+      if(d.ok){msg("Enviado: "+d.enviados+(d.enviados===1?" e-mail":" e-mails")+(d.falhas?", "+d.falhas+" com falha.":"."),"ok");$("ok").checked=false;estado()} else msg(erro(d),"er");
+    });
+  };
+})();
+</script></body></html>
