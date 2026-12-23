@@ -108,4 +108,16 @@
     var b = e.target.closest && e.target.closest("[data-comprar]");
     if (b) { e.preventDefault(); D.comprar(b.getAttribute("data-comprar")); }
   });
+  /* semana personalizada por e-mail: benefício só da assinatura de leituras (compra única não inclui) */
+  (function () {
+    var box = document.getElementById("semmail");
+    if (!box || typeof MutationObserver === "undefined") return;
+    var PROMO = '<b class="t" data-promo="1">Semana por e-mail: benefício da assinatura</b><p>Toda segunda de manhã, um e-mail com o céu da semana calculado para o <b>seu</b> mapa. Esse envio faz parte da assinatura de <b>Leituras personalizadas</b>. Sua compra única continua com o mapa e a numerologia completos, sem mensalidade.</p><a class="lk-buy" href="../#planos" style="text-decoration:none;text-align:center;box-sizing:border-box">Ver a assinatura</a>';
+    var obs = new MutationObserver(function () {
+      if (box.hidden || D.tem("assinatura") || box.querySelector("[data-promo]")) return;
+      obs.disconnect(); box.innerHTML = PROMO; obs.observe(box, OPC);
+    });
+    var OPC = { childList: true, attributes: true, attributeFilter: ["hidden"] };
+    obs.observe(box, OPC);
+  })();
 })();
