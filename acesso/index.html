@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu acesso · Decano</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#05070e">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<style>
+:root{color-scheme:dark;--ouro:#e4bb72;--luar:#8fa6ff;--ink:#f0ece4;--mut:#a2abc0;--line:#262e44}
+*{box-sizing:border-box}html{overflow-x:hidden}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 520px at 85% -10%,#1d2860 0,transparent 62%),#05070e}
+main{max-width:520px;margin:0 auto;padding:22px 20px 60px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:0 0 26px}
+nav b{font:400 24px Georgia,serif;background:linear-gradient(90deg,#fff6dc,var(--ouro));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:var(--mut);text-decoration:none;font-size:13px;border:1px solid var(--line);padding:8px 16px;border-radius:99px}
+h1{font:400 clamp(28px,7vw,38px)/1.15 Georgia,serif;margin:0 0 10px}
+.cx{border:1px solid #e4bb7233;border-radius:20px;padding:22px 20px;background:#ffffff06;margin:0 0 18px}
+.cx p{margin:0 0 12px;color:var(--mut)}.cx p:last-child{margin-bottom:0}
+.ok{color:#5fc7bd;font-weight:600}.av{color:#f2c27a;font-weight:600}.er{color:#f09a84;font-weight:600}
+ul.lista{list-style:none;margin:0 0 16px;padding:0}ul.lista li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}ul.lista li:before{content:"✦︎";color:var(--ouro)}
+.btn{display:inline-block;text-align:center;padding:14px 26px;border-radius:99px;border:0;font:600 16px system-ui,sans-serif;text-decoration:none;cursor:pointer;background:linear-gradient(135deg,#fff0c8,var(--ouro));color:#1a1206}
+.btn.o{background:none;border:1.5px solid #e4bb7266;color:var(--ouro)}
+form{display:flex;flex-direction:column;gap:10px}
+input[type=email]{width:100%;padding:13px 14px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:#080b18;color:var(--ink)}
+input:focus{outline:2px solid var(--ouro);outline-offset:1px}
+small{color:#8a93ab;font-size:13px}[hidden]{display:none!important}
+</style></head><body><main>
+<nav><b>Decano</b><a href="../">← Início</a></nav>
+<h1 id="tit">Seu acesso</h1>
+
+<div class="cx" id="cxStatus" hidden></div>
+
+<div class="cx" id="cxAcesso" hidden>
+<p class="ok">Acesso liberado.</p>
+<ul class="lista" id="lista"></ul>
+<a class="btn" href="../mapa/">Abrir o meu mapa</a>
+</div>
+
+<div class="cx" id="cxPerdi">
+<p><b>Não achou o e-mail ou trocou de aparelho?</b> Digite o e-mail da compra e mandamos o link de novo.</p>
+<form id="fPerdi" novalidate>
+<input type="email" id="ePerdi" placeholder="voce@email.com" autocomplete="email" inputmode="email" aria-label="E-mail da compra" required>
+<button class="btn o" type="submit">Enviar o link</button>
+<small id="mPerdi" role="status"></small>
+</form>
+</div>
+<p><small>Dúvidas? Escreva para <a style="color:var(--luar)" href="mailto:contato@decanoastral.com.br">contato@decanoastral.com.br</a> ou chame no <a style="color:var(--luar)" href="https://www.instagram.com/meusignomeodeia/">Instagram</a>.</small></p>
+</main>
+<script src="../pagamento.js"></script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), D=window.Decano, st=q.get("status"), t=q.get("t");
+  var NOMES={mapa:"Mapa astral completo",numero:"Numerologia completa",assinatura:"Assinatura (leituras personalizadas)"};
+  var cx=document.getElementById("cxStatus");
+  function msg(cls,html){cx.innerHTML='<p class="'+cls+'">'+html+'</p>';cx.hidden=false}
+  if(st==="ok") msg("ok","Pagamento recebido. <span style='color:#a2abc0;font-weight:400'>Em instantes chega um e-mail com o seu link de acesso. Se não aparecer em 10 minutos, olhe o spam ou peça de novo logo abaixo.</span>");
+  else if(st==="pendente") msg("av","Pagamento em análise. <span style='color:#a2abc0;font-weight:400'>Pix cai na hora; boleto leva até 2 dias úteis. Assim que for aprovado, o link chega por e-mail.</span>");
+  else if(st==="falhou") msg("er","O pagamento não foi concluído. <span style='color:#a2abc0;font-weight:400'>Nada foi cobrado. Dá para tentar de novo pelos planos na página inicial.</span>");
+
+  function mostrar(d){
+    if(!d||!d.ok)return false;
+    document.getElementById("tit").textContent="Tudo certo";
+    var l=document.getElementById("lista"); l.innerHTML="";
+    if(!d.acesso.length){ l.innerHTML="<li>Nenhuma compra ativa neste e-mail.</li>"; }
+    d.acesso.forEach(function(a){var li=document.createElement("li");li.textContent=NOMES[a]||a;l.appendChild(li)});
+    document.getElementById("cxAcesso").hidden=false; document.getElementById("cxPerdi").hidden=d.acesso.length>0;
+    return true;
+  }
+  if(t){
+    D.verificar(t).then(function(d){
+      history.replaceState(null,"",location.pathname); /* tira o token do endereço */
+      if(!mostrar(d)) msg("er","Este link não é válido ou foi alterado. <span style='color:#a2abc0;font-weight:400'>Peça um novo abaixo.</span>");
+    });
+  } else if(D.acesso().length){
+    mostrar({ok:true,acesso:D.acesso()});
+  }
+  document.getElementById("fPerdi").addEventListener("submit",function(e){
+    e.preventDefault(); var m=document.getElementById("ePerdi").value.trim(), s=document.getElementById("mPerdi");
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){s.textContent="Confira o e-mail digitado.";return}
+    s.textContent="Enviando…"; D.reenviar(m).then(function(ok){s.textContent=ok?"Se esse e-mail tem uma compra, o link está a caminho.":"Não deu para enviar agora. Tente de novo."});
+  });
+})();
+</script></body></html>
